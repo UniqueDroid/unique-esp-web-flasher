@@ -360,7 +360,7 @@
         </esp-web-install-button>
       </div>
 
-      <div class="card" data-repo="UniqueDroid/KaliberOS">
+      <div class="card" data-repo="UniqueDroid/KaliberOS" data-requires="firmware/kaliberos-c6/VERSION" hidden>
         <h2>KaliberOS</h2>
         <p>
           Smartwatch OS with JavaScript apps for the Waveshare
@@ -396,6 +396,15 @@
       </p>
     </div>
     <script>
+      // A card whose firmware hasn't been synced yet stays hidden instead of
+      // offering an install button that can only fail (KaliberOS until its
+      // first release lands here).
+      document.querySelectorAll(".card[data-requires]").forEach(async (card) => {
+        try {
+          const res = await fetch(card.dataset.requires, { method: "HEAD", cache: "no-store" });
+          if (res.ok) card.hidden = false;
+        } catch (e) { /* stays hidden */ }
+      });
       document.querySelectorAll(".card[data-repo]").forEach(async (card) => {
         const repo = card.dataset.repo;
         const badge = card.querySelector(".version-badge");
