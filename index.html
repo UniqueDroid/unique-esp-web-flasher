@@ -360,9 +360,36 @@
         </esp-web-install-button>
       </div>
 
+      <div class="card" data-repo="UniqueDroid/KaliberOS">
+        <h2>KaliberOS</h2>
+        <p>
+          Smartwatch OS with JavaScript apps for the Waveshare
+          ESP32-C6-Touch-AMOLED-2.06 - openWatchOS look (LVGL), alarms,
+          timer, notifications, weather and app install from the phone via
+          KaliberLink over Bluetooth.
+          <a href="https://github.com/UniqueDroid/KaliberOS">Source &amp; docs</a>
+        </p>
+        <div class="version-row">
+          <span class="version-badge">Checking latest version…</span>
+          <button class="notes-toggle" type="button" hidden>Release notes</button>
+        </div>
+        <pre class="release-notes" hidden></pre>
+        <esp-web-install-button manifest="manifests/kaliberos.json">
+          <button class="flash-btn" slot="activate">Install KaliberOS</button>
+          <span slot="unsupported">Your browser does not support Web Serial. Use Chrome or Edge on desktop.</span>
+          <span slot="not-allowed">This page must be served over HTTPS (or localhost) to flash a device.</span>
+        </esp-web-install-button>
+        <p class="req" style="margin-top: 14px">
+          Coming from an older KaliberOS build or another firmware? Tick <strong>Erase device</strong> in the
+          install dialog - the flash layout changed (two 4 MB app slots); installed watch apps are pushed again
+          afterwards.
+        </p>
+      </div>
+
       <p class="req">
         Supports the LilyGO T-Display S3 (pfSense/FRITZ!Box Status), the
-        Xteink X3/X4 (PicoRead), and PCB V3/Watchy V2 (PicoWatch) boards.
+        Xteink X3/X4 (PicoRead), PCB V3/Watchy V2 (PicoWatch), and Waveshare
+        ESP32-C6-Touch-AMOLED-2.06 (KaliberOS) boards.
         Powered by
         <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>.
         Powered by JanGadget.
