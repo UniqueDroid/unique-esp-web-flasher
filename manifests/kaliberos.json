@@ -1,0 +1,17 @@
+{
+  "name": "KaliberOS",
+  "version": "latest",
+  "new_install_prompt_erase": true,
+  "funding_url": "https://github.com/UniqueDroid/KaliberOS",
+  "builds": [
+    {
+      "chipFamily": "ESP32-C6",
+      "parts": [
+        { "path": "../firmware/kaliberos-c6/bootloader.bin", "offset": 0 },
+        { "path": "../firmware/kaliberos-c6/partitions.bin", "offset": 32768 },
+        { "path": "../firmware/kaliberos-c6/otadata.bin", "offset": 61440 },
+        { "path": "../firmware/kaliberos-c6/firmware.bin", "offset": 131072 }
+      ]
+    }
+  ]
+}
