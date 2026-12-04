@@ -72,12 +72,15 @@ jobs:
           # its release.yml attaches kaliberos-waveshare-c6-*.bin. ESP-IDF
           # layout, not Arduino: otadata at 0xf000 instead of boot_app0,
           # app at 0x20000. Soft-fail until the first release exists.
-          if gh release view --repo UniqueDroid/KaliberOS >/dev/null 2>&1; then
+          # Pre-releases count too (`gh release view` without a tag only
+          # sees the "latest" full release, and KaliberOS is in beta).
+          KTAG=$(gh release list --repo UniqueDroid/KaliberOS --limit 1 --exclude-drafts --json tagName -q '.[0].tagName' 2>/dev/null || true)
+          if [ -n "$KTAG" ]; then
             mkdir -p firmware/kaliberos-c6
             for part in bootloader partitions otadata firmware; do
-              gh release download --repo UniqueDroid/KaliberOS -p "kaliberos-waveshare-c6-$part.bin" -O "firmware/kaliberos-c6/$part.bin" --clobber
+              gh release download "$KTAG" --repo UniqueDroid/KaliberOS -p "kaliberos-waveshare-c6-$part.bin" -O "firmware/kaliberos-c6/$part.bin" --clobber
             done
-            gh release view --repo UniqueDroid/KaliberOS --json tagName -q .tagName > firmware/kaliberos-c6/VERSION
+            echo "$KTAG" > firmware/kaliberos-c6/VERSION
           else
             echo "No KaliberOS release yet - skipping"
           fi

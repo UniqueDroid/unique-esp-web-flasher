@@ -411,10 +411,19 @@
         const toggle = card.querySelector(".notes-toggle");
         const notes = card.querySelector(".release-notes");
         try {
+          // releases/latest skips pre-releases; a repo with only betas
+          // (KaliberOS) falls back to its newest release of any kind.
+          let data;
           const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
-          if (!res.ok) throw new Error("bad response");
-          const data = await res.json();
-          badge.textContent = `Latest: ${data.tag_name}`;
+          if (res.ok) {
+            data = await res.json();
+          } else {
+            const all = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=1`);
+            if (!all.ok) throw new Error("bad response");
+            data = (await all.json())[0];
+            if (!data) throw new Error("no release");
+          }
+          badge.textContent = `${data.prerelease ? "Beta" : "Latest"}: ${data.tag_name}`;
           const body = (data.body || "").trim();
           if (body) {
             notes.textContent = body;
